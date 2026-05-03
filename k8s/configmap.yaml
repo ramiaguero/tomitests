@@ -70,22 +70,22 @@ data:
     translateY(-20px); }\n            to { opacity: 1; transform: translateY(0); }\n
     \       }\n\n        @keyframes fadeIn {\n            from { opacity: 0; transform:
     scale(0.98); }\n            to { opacity: 1; transform: scale(1); }\n        }\n
-    \   </style>\n</head>\n<body>\n\n    <header>\n        <h1>Networking Basics Hub</h1>\n
-    \       <p class=\"subtitle\">Your interactive portal to master fundamental networking
-    concepts, from DNS to Routing.</p>\n    </header>\n\n    <div class=\"container\">\n
-    \       <div class=\"nav-tabs\">\n            <button class=\"tab-btn active\"
-    onclick=\"openTab('theory')\">Theory Basics</button>\n            <button class=\"tab-btn\"
-    onclick=\"openTab('activity1')\">Activity 1: Network Detective</button>\n            <button
-    class=\"tab-btn\" onclick=\"openTab('activity2')\">Activity 2: Local VPC</button>\n
-    \       </div>\n\n        <!-- Theory Tab -->\n        <div id=\"theory\" class=\"tab-content
-    active\">\n            <h2>\U0001F30D How the Internet Works</h2>\n            <p>At
-    its core, networking is about getting a message from point A to point B. To do
-    this reliably, we use a set of rules called the **OSI Model**.</p>\n            \n
-    \           <div class=\"card\">\n                <h3>IP Addresses (Layer 3)</h3>\n
-    \               <p>Every device needs a unique address, just like a house needs
-    a street address. An IP address looks like <code>192.168.1.5</code>. When you
-    ping a server, you are checking if you can reach its IP address over the network.</p>\n
-    \           </div>\n\n            <div class=\"card\">\n                <h3>Ports
+    \   </style>\n</head>\n<body>\n\n    <header>\n        <h1>Que onda tomi ? study
+    momento</h1>\n        <p class=\"subtitle\">Your interactive portal to master
+    fundamental networking concepts, from DNS to Routing.</p>\n    </header>\n\n    <div
+    class=\"container\">\n        <div class=\"nav-tabs\">\n            <button class=\"tab-btn
+    active\" onclick=\"openTab('theory')\">Theory Basics</button>\n            <button
+    class=\"tab-btn\" onclick=\"openTab('activity1')\">Activity 1: Network Detective</button>\n
+    \           <button class=\"tab-btn\" onclick=\"openTab('activity2')\">Activity
+    2: Local VPC</button>\n        </div>\n\n        <!-- Theory Tab -->\n        <div
+    id=\"theory\" class=\"tab-content active\">\n            <h2>\U0001F30D How the
+    Internet Works</h2>\n            <p>At its core, networking is about getting a
+    message from point A to point B. To do this reliably, we use a set of rules called
+    the **OSI Model**.</p>\n            \n            <div class=\"card\">\n                <h3>IP
+    Addresses (Layer 3)</h3>\n                <p>Every device needs a unique address,
+    just like a house needs a street address. An IP address looks like <code>192.168.1.5</code>.
+    When you ping a server, you are checking if you can reach its IP address over
+    the network.</p>\n            </div>\n\n            <div class=\"card\">\n                <h3>Ports
     & Protocols (Layer 4)</h3>\n                <p>If an IP is the street address,
     the **Port** is the specific apartment number. A server can host many services
     (web, email, database). Ports ensure traffic goes to the right service.</p>\n
