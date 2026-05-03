@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Networking Basics Interactive Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --surface-color: #1e293b;
+            --primary-color: #3b82f6;
+            --accent-color: #10b981;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --code-bg: #0b1120;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(16, 185, 129, 0.15) 0%, transparent 50%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        header {
+            text-align: center;
+            padding: 4rem 2rem 2rem;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #60a5fa, #34d399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 0.5rem 1.5rem;
+            cursor: pointer;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-main);
+        }
+
+        .tab-btn.active {
+            color: var(--primary-color);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1rem;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--primary-color);
+            border-radius: 3px 3px 0 0;
+            box-shadow: 0 -2px 10px rgba(59, 130, 246, 0.5);
+        }
+
+        .tab-content {
+            display: none;
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 3rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            color: var(--accent-color);
+            margin: 2rem 0 1rem;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+        }
+
+        ul, ol {
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        code {
+            font-family: 'Fira Code', monospace;
+            background-color: var(--code-bg);
+            color: #e2e8f0;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: var(--code-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-color);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        pre code {
+            background-color: transparent;
+            padding: 0;
+            color: #60a5fa;
+        }
+
+        .card {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight {
+            border-left: 4px solid var(--accent-color);
+            padding-left: 1rem;
+            background: rgba(16, 185, 129, 0.05);
+            padding: 1rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.5rem 0;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Networking Basics Hub</h1>
+        <p class="subtitle">Your interactive portal to master fundamental networking concepts, from DNS to Routing.</p>
+    </header>
+
+    <div class="container">
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="openTab('theory')">Theory Basics</button>
+            <button class="tab-btn" onclick="openTab('activity1')">Activity 1: Network Detective</button>
+            <button class="tab-btn" onclick="openTab('activity2')">Activity 2: Local VPC</button>
+        </div>
+
+        <!-- Theory Tab -->
+        <div id="theory" class="tab-content active">
+            <h2>🌍 How the Internet Works</h2>
+            <p>At its core, networking is about getting a message from point A to point B. To do this reliably, we use a set of rules called the **OSI Model**.</p>
+            
+            <div class="card">
+                <h3>IP Addresses (Layer 3)</h3>
+                <p>Every device needs a unique address, just like a house needs a street address. An IP address looks like <code>192.168.1.5</code>. When you ping a server, you are checking if you can reach its IP address over the network.</p>
+            </div>
+
+            <div class="card">
+                <h3>Ports & Protocols (Layer 4)</h3>
+                <p>If an IP is the street address, the **Port** is the specific apartment number. A server can host many services (web, email, database). Ports ensure traffic goes to the right service.</p>
+                <ul>
+                    <li><code>Port 80</code>: HTTP (Unencrypted Web)</li>
+                    <li><code>Port 443</code>: HTTPS (Encrypted Web)</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>DNS (Domain Name System)</h3>
+                <p>Humans are bad at remembering IPs like <code>142.250.190.46</code>, so we use domain names like <code>google.com</code>. DNS is the internet's phonebook, translating names into IP addresses.</p>
+            </div>
+            
+            <div class="card">
+                <h3>Subnets & Routing</h3>
+                <p>Networks are divided into smaller chunks called **Subnets**. To get from one subnet to another, you need a **Router**. In AWS, this concept is implemented using VPCs (Virtual Private Clouds) and Route Tables.</p>
+            </div>
+        </div>
+
+        <!-- Activity 1 Tab -->
+        <div id="activity1" class="tab-content">
+            <h2>🕵️ Activity 1: The Network Detective</h2>
+            <p>In this activity, you will use your terminal to investigate IPs, Ports, DNS, and HTTP headers.</p>
+            
+            <div class="highlight">
+                <strong>Prerequisite:</strong> Open your terminal, navigate to <code>activity-1-network-detective</code>, and run <code>python3 server.py</code>. Keep it running and open a new terminal tab.
+            </div>
+
+            <h3>Challenge 1: IPs and Ports</h3>
+            <p>Use <code>ping</code> to check connectivity and <code>nc</code> (netcat) to check if the port is open.</p>
+            <pre><code>ping -c 4 127.0.0.1
+nc -zv 127.0.0.1 8080</code></pre>
+
+            <h3>Challenge 2: The Domain Name System (DNS)</h3>
+            <p>Trick your computer into resolving a custom domain. Open your hosts file: <code>sudo nano /etc/hosts</code> and add this line at the bottom:</p>
+            <pre><code>127.0.0.1    api.detective.local</code></pre>
+            <p>Now verify it works:</p>
+            <pre><code>ping -c 2 api.detective.local</code></pre>
+
+            <h3>Challenge 3: HTTP & Headers</h3>
+            <p>Use <code>curl</code> to make a web request. Use the <code>-v</code> flag to see the hidden HTTP headers.</p>
+            <pre><code>curl -v http://api.detective.local:8080</code></pre>
+            <p>Find the <code>X-Clue</code> header in the output. It will tell you a secret path. Try accessing it:</p>
+            <pre><code>curl -v http://api.detective.local:8080/secret</code></pre>
+            <p>You will get a 403 Forbidden! The server needs a secret header. Send it like this:</p>
+            <pre><code>curl -H "X-Secret-Code: open-sesame" http://api.detective.local:8080/secret</code></pre>
+            <p>If you see a JSON congratulation message, you won!</p>
+        </div>
+
+        <!-- Activity 2 Tab -->
+        <div id="activity2" class="tab-content">
+            <h2>🏗️ Activity 2: The Local VPC</h2>
+            <p>In this activity, you will fix a broken infrastructure deployment. We use Docker to simulate isolated cloud networks.</p>
+
+            <div class="highlight">
+                <strong>Prerequisite:</strong> Open your terminal and navigate to <code>activity-2-local-vpc</code>.
+            </div>
+
+            <h3>Challenge 1: The Invisible Server</h3>
+            <p>Start the infrastructure:</p>
+            <pre><code>docker-compose up -d</code></pre>
+            <p>Try to access the frontend at <code>http://localhost:8080</code> in your browser. It will fail. Open the <code>docker-compose.yml</code> file and fix <strong>BUG 1</strong> by mapping the ports. Run <code>docker-compose up -d</code> again.</p>
+
+            <h3>Challenge 2: The Disconnected Database</h3>
+            <p>The frontend is up, but can it talk to the database? Let's enter the frontend container:</p>
+            <pre><code>docker exec -it local_vpc_frontend /bin/sh</code></pre>
+            <p>Inside the container, try to ping the database:</p>
+            <pre><code>ping -c 3 database</code></pre>
+            <p>It fails! Why? Because they are on isolated networks. Type <code>exit</code> to leave the container. Open the <code>docker-compose.yml</code> and fix <strong>BUG 2</strong> by adding the frontend to the <code>private_net</code>. Run <code>docker-compose up -d</code> again and test the ping.</p>
+
+            <h3>AWS Conceptual Tie-In</h3>
+            <div class="card">
+                <ul>
+                    <li><strong>Docker Networks:</strong> Equivalent to AWS VPCs and Subnets.</li>
+                    <li><strong>Port Mapping:</strong> Equivalent to an Internet Gateway (IGW) allowing traffic in.</li>
+                    <li><strong>Network Isolation:</strong> Equivalent to AWS Security Groups blocking traffic between instances.</li>
+                </ul>
+            </div>
+            
+            <p>To clean up, run:</p>
+            <pre><code>docker-compose down</code></pre>
+        </div>
+    </div>
+
+    <script>
+        function openTab(tabId) {
+            // Hide all contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected content and activate button
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>

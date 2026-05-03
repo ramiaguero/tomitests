@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  frontend:
+    image: nginx:alpine
+    container_name: local_vpc_frontend
+    # BUG 1: The ports are missing! 
+    # The frontend is running, but it's isolated from your host machine.
+    # It should map port 8080 on the host to port 80 in the container.
+    # ports:
+    #   - "8080:80"
+    networks:
+      - public_net
+      # BUG 2: The frontend needs to talk to the database, but it's not connected
+      # to the private network.
+      # - private_net
+    volumes:
+      - ./frontend-index.html:/usr/share/nginx/html/index.html:ro
+
+  database:
+    image: redis:alpine
+    container_name: local_vpc_database
+    networks:
+      - private_net
+    # Notice how there are no ports exposed to the host here. 
+    # The database is safely hidden in the private network!
+
+networks:
+  public_net:
+    driver: bridge
+  private_net:
+    driver: bridge

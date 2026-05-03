@@ -1,0 +1,161 @@
+apiVersion: v1
+data:
+  index.html: "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n
+    \   <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n
+    \   <title>Networking Basics Interactive Hub</title>\n    <link rel=\"preconnect\"
+    href=\"https://fonts.googleapis.com\">\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\"
+    crossorigin>\n    <link href=\"https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Fira+Code:wght@400;500&display=swap\"
+    rel=\"stylesheet\">\n    <style>\n        :root {\n            --bg-color: #0f172a;\n
+    \           --surface-color: #1e293b;\n            --primary-color: #3b82f6;\n
+    \           --accent-color: #10b981;\n            --text-main: #f8fafc;\n            --text-muted:
+    #94a3b8;\n            --border-color: #334155;\n            --code-bg: #0b1120;\n
+    \       }\n\n        * {\n            box-sizing: border-box;\n            margin:
+    0;\n            padding: 0;\n        }\n\n        body {\n            font-family:
+    'Outfit', sans-serif;\n            background-color: var(--bg-color);\n            color:
+    var(--text-main);\n            line-height: 1.6;\n            background-image:
+    \n                radial-gradient(circle at 15% 50%, rgba(59, 130, 246, 0.15)
+    0%, transparent 50%),\n                radial-gradient(circle at 85% 30%, rgba(16,
+    185, 129, 0.15) 0%, transparent 50%);\n            background-attachment: fixed;\n
+    \           min-height: 100vh;\n            padding-bottom: 50px;\n        }\n\n
+    \       header {\n            text-align: center;\n            padding: 4rem 2rem
+    2rem;\n            animation: fadeInDown 0.8s ease-out;\n        }\n\n        h1
+    {\n            font-size: 3.5rem;\n            font-weight: 800;\n            background:
+    linear-gradient(to right, #60a5fa, #34d399);\n            -webkit-background-clip:
+    text;\n            -webkit-text-fill-color: transparent;\n            margin-bottom:
+    1rem;\n            letter-spacing: -1px;\n        }\n\n        .subtitle {\n            color:
+    var(--text-muted);\n            font-size: 1.2rem;\n            max-width: 600px;\n
+    \           margin: 0 auto;\n        }\n\n        .container {\n            max-width:
+    1000px;\n            margin: 0 auto;\n            padding: 0 2rem;\n        }\n\n
+    \       .nav-tabs {\n            display: flex;\n            justify-content:
+    center;\n            gap: 1rem;\n            margin-bottom: 3rem;\n            border-bottom:
+    1px solid var(--border-color);\n            padding-bottom: 1rem;\n        }\n\n
+    \       .tab-btn {\n            background: transparent;\n            border:
+    none;\n            color: var(--text-muted);\n            font-family: 'Outfit',
+    sans-serif;\n            font-size: 1.1rem;\n            font-weight: 600;\n            padding:
+    0.5rem 1.5rem;\n            cursor: pointer;\n            position: relative;\n
+    \           transition: color 0.3s ease;\n        }\n\n        .tab-btn:hover
+    {\n            color: var(--text-main);\n        }\n\n        .tab-btn.active
+    {\n            color: var(--primary-color);\n        }\n\n        .tab-btn.active::after
+    {\n            content: '';\n            position: absolute;\n            bottom:
+    -1rem;\n            left: 0;\n            width: 100%;\n            height: 3px;\n
+    \           background: var(--primary-color);\n            border-radius: 3px
+    3px 0 0;\n            box-shadow: 0 -2px 10px rgba(59, 130, 246, 0.5);\n        }\n\n
+    \       .tab-content {\n            display: none;\n            background: rgba(30,
+    41, 59, 0.7);\n            backdrop-filter: blur(10px);\n            border: 1px
+    solid var(--border-color);\n            border-radius: 16px;\n            padding:
+    3rem;\n            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);\n            animation:
+    fadeIn 0.5s ease-out forwards;\n        }\n\n        .tab-content.active {\n            display:
+    block;\n        }\n\n        h2 {\n            font-size: 2rem;\n            margin-bottom:
+    1.5rem;\n            color: var(--text-main);\n            display: flex;\n            align-items:
+    center;\n            gap: 10px;\n        }\n\n        h3 {\n            font-size:
+    1.4rem;\n            color: var(--accent-color);\n            margin: 2rem 0 1rem;\n
+    \       }\n\n        p {\n            margin-bottom: 1.5rem;\n        }\n\n        ul,
+    ol {\n            margin-bottom: 1.5rem;\n            padding-left: 1.5rem;\n
+    \       }\n\n        li {\n            margin-bottom: 0.5rem;\n        }\n\n        code
+    {\n            font-family: 'Fira Code', monospace;\n            background-color:
+    var(--code-bg);\n            color: #e2e8f0;\n            padding: 0.2rem 0.4rem;\n
+    \           border-radius: 4px;\n            font-size: 0.9em;\n        }\n\n
+    \       pre {\n            background-color: var(--code-bg);\n            padding:
+    1.5rem;\n            border-radius: 8px;\n            overflow-x: auto;\n            margin-bottom:
+    1.5rem;\n            border: 1px solid var(--border-color);\n            box-shadow:
+    inset 0 2px 4px rgba(0,0,0,0.3);\n        }\n\n        pre code {\n            background-color:
+    transparent;\n            padding: 0;\n            color: #60a5fa;\n        }\n\n
+    \       .card {\n            background: rgba(15, 23, 42, 0.5);\n            border:
+    1px solid var(--border-color);\n            border-radius: 8px;\n            padding:
+    1.5rem;\n            margin-bottom: 1.5rem;\n        }\n\n        .highlight {\n
+    \           border-left: 4px solid var(--accent-color);\n            padding-left:
+    1rem;\n            background: rgba(16, 185, 129, 0.05);\n            padding:
+    1rem;\n            border-radius: 0 8px 8px 0;\n            margin: 1.5rem 0;\n
+    \       }\n\n        @keyframes fadeInDown {\n            from { opacity: 0; transform:
+    translateY(-20px); }\n            to { opacity: 1; transform: translateY(0); }\n
+    \       }\n\n        @keyframes fadeIn {\n            from { opacity: 0; transform:
+    scale(0.98); }\n            to { opacity: 1; transform: scale(1); }\n        }\n
+    \   </style>\n</head>\n<body>\n\n    <header>\n        <h1>Networking Basics Hub</h1>\n
+    \       <p class=\"subtitle\">Your interactive portal to master fundamental networking
+    concepts, from DNS to Routing.</p>\n    </header>\n\n    <div class=\"container\">\n
+    \       <div class=\"nav-tabs\">\n            <button class=\"tab-btn active\"
+    onclick=\"openTab('theory')\">Theory Basics</button>\n            <button class=\"tab-btn\"
+    onclick=\"openTab('activity1')\">Activity 1: Network Detective</button>\n            <button
+    class=\"tab-btn\" onclick=\"openTab('activity2')\">Activity 2: Local VPC</button>\n
+    \       </div>\n\n        <!-- Theory Tab -->\n        <div id=\"theory\" class=\"tab-content
+    active\">\n            <h2>\U0001F30D How the Internet Works</h2>\n            <p>At
+    its core, networking is about getting a message from point A to point B. To do
+    this reliably, we use a set of rules called the **OSI Model**.</p>\n            \n
+    \           <div class=\"card\">\n                <h3>IP Addresses (Layer 3)</h3>\n
+    \               <p>Every device needs a unique address, just like a house needs
+    a street address. An IP address looks like <code>192.168.1.5</code>. When you
+    ping a server, you are checking if you can reach its IP address over the network.</p>\n
+    \           </div>\n\n            <div class=\"card\">\n                <h3>Ports
+    & Protocols (Layer 4)</h3>\n                <p>If an IP is the street address,
+    the **Port** is the specific apartment number. A server can host many services
+    (web, email, database). Ports ensure traffic goes to the right service.</p>\n
+    \               <ul>\n                    <li><code>Port 80</code>: HTTP (Unencrypted
+    Web)</li>\n                    <li><code>Port 443</code>: HTTPS (Encrypted Web)</li>\n
+    \               </ul>\n            </div>\n\n            <div class=\"card\">\n
+    \               <h3>DNS (Domain Name System)</h3>\n                <p>Humans are
+    bad at remembering IPs like <code>142.250.190.46</code>, so we use domain names
+    like <code>google.com</code>. DNS is the internet's phonebook, translating names
+    into IP addresses.</p>\n            </div>\n            \n            <div class=\"card\">\n
+    \               <h3>Subnets & Routing</h3>\n                <p>Networks are divided
+    into smaller chunks called **Subnets**. To get from one subnet to another, you
+    need a **Router**. In AWS, this concept is implemented using VPCs (Virtual Private
+    Clouds) and Route Tables.</p>\n            </div>\n        </div>\n\n        <!--
+    Activity 1 Tab -->\n        <div id=\"activity1\" class=\"tab-content\">\n            <h2>\U0001F575️
+    Activity 1: The Network Detective</h2>\n            <p>In this activity, you will
+    use your terminal to investigate IPs, Ports, DNS, and HTTP headers.</p>\n            \n
+    \           <div class=\"highlight\">\n                <strong>Prerequisite:</strong>
+    Open your terminal, navigate to <code>activity-1-network-detective</code>, and
+    run <code>python3 server.py</code>. Keep it running and open a new terminal tab.\n
+    \           </div>\n\n            <h3>Challenge 1: IPs and Ports</h3>\n            <p>Use
+    <code>ping</code> to check connectivity and <code>nc</code> (netcat) to check
+    if the port is open.</p>\n            <pre><code>ping -c 4 127.0.0.1\nnc -zv 127.0.0.1
+    8080</code></pre>\n\n            <h3>Challenge 2: The Domain Name System (DNS)</h3>\n
+    \           <p>Trick your computer into resolving a custom domain. Open your hosts
+    file: <code>sudo nano /etc/hosts</code> and add this line at the bottom:</p>\n
+    \           <pre><code>127.0.0.1    api.detective.local</code></pre>\n            <p>Now
+    verify it works:</p>\n            <pre><code>ping -c 2 api.detective.local</code></pre>\n\n
+    \           <h3>Challenge 3: HTTP & Headers</h3>\n            <p>Use <code>curl</code>
+    to make a web request. Use the <code>-v</code> flag to see the hidden HTTP headers.</p>\n
+    \           <pre><code>curl -v http://api.detective.local:8080</code></pre>\n
+    \           <p>Find the <code>X-Clue</code> header in the output. It will tell
+    you a secret path. Try accessing it:</p>\n            <pre><code>curl -v http://api.detective.local:8080/secret</code></pre>\n
+    \           <p>You will get a 403 Forbidden! The server needs a secret header.
+    Send it like this:</p>\n            <pre><code>curl -H \"X-Secret-Code: open-sesame\"
+    http://api.detective.local:8080/secret</code></pre>\n            <p>If you see
+    a JSON congratulation message, you won!</p>\n        </div>\n\n        <!-- Activity
+    2 Tab -->\n        <div id=\"activity2\" class=\"tab-content\">\n            <h2>\U0001F3D7️
+    Activity 2: The Local VPC</h2>\n            <p>In this activity, you will fix
+    a broken infrastructure deployment. We use Docker to simulate isolated cloud networks.</p>\n\n
+    \           <div class=\"highlight\">\n                <strong>Prerequisite:</strong>
+    Open your terminal and navigate to <code>activity-2-local-vpc</code>.\n            </div>\n\n
+    \           <h3>Challenge 1: The Invisible Server</h3>\n            <p>Start the
+    infrastructure:</p>\n            <pre><code>docker-compose up -d</code></pre>\n
+    \           <p>Try to access the frontend at <code>http://localhost:8080</code>
+    in your browser. It will fail. Open the <code>docker-compose.yml</code> file and
+    fix <strong>BUG 1</strong> by mapping the ports. Run <code>docker-compose up -d</code>
+    again.</p>\n\n            <h3>Challenge 2: The Disconnected Database</h3>\n            <p>The
+    frontend is up, but can it talk to the database? Let's enter the frontend container:</p>\n
+    \           <pre><code>docker exec -it local_vpc_frontend /bin/sh</code></pre>\n
+    \           <p>Inside the container, try to ping the database:</p>\n            <pre><code>ping
+    -c 3 database</code></pre>\n            <p>It fails! Why? Because they are on
+    isolated networks. Type <code>exit</code> to leave the container. Open the <code>docker-compose.yml</code>
+    and fix <strong>BUG 2</strong> by adding the frontend to the <code>private_net</code>.
+    Run <code>docker-compose up -d</code> again and test the ping.</p>\n\n            <h3>AWS
+    Conceptual Tie-In</h3>\n            <div class=\"card\">\n                <ul>\n
+    \                   <li><strong>Docker Networks:</strong> Equivalent to AWS VPCs
+    and Subnets.</li>\n                    <li><strong>Port Mapping:</strong> Equivalent
+    to an Internet Gateway (IGW) allowing traffic in.</li>\n                    <li><strong>Network
+    Isolation:</strong> Equivalent to AWS Security Groups blocking traffic between
+    instances.</li>\n                </ul>\n            </div>\n            \n            <p>To
+    clean up, run:</p>\n            <pre><code>docker-compose down</code></pre>\n
+    \       </div>\n    </div>\n\n    <script>\n        function openTab(tabId) {\n
+    \           // Hide all contents\n            document.querySelectorAll('.tab-content').forEach(tab
+    => {\n                tab.classList.remove('active');\n            });\n            \n
+    \           // Remove active class from buttons\n            document.querySelectorAll('.tab-btn').forEach(btn
+    => {\n                btn.classList.remove('active');\n            });\n            \n
+    \           // Show selected content and activate button\n            document.getElementById(tabId).classList.add('active');\n
+    \           event.currentTarget.classList.add('active');\n        }\n    </script>\n</body>\n</html>\n"
+kind: ConfigMap
+metadata:
+  creationTimestamp: null
+  name: networking-website
